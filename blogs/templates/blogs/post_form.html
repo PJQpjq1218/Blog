@@ -1,0 +1,95 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}{% if object %}编辑文章{% else %}写一篇文章{% endif %} · Blog{% endblock %}
+{% block body_class %}editor-page{% endblock %}
+
+{% block content %}
+<section class="editor-section">
+  <div class="shell editor-grid">
+    <aside class="editor-aside">
+      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> WRITING DESK / 写作台</p>
+      {% if object %}
+        <h1>把文字，<br>再打磨一遍。</h1>
+        <p class="editor-lede">你正在编辑自己的文章《{{ object.title }}》。修改保存后，首页和详情页会立即显示新内容。</p>
+        <ul class="editor-notes">
+          <li><span>01</span> 只有文章作者本人可以通过此页面修改内容。</li>
+          <li><span>02</span> 作者的署名与原始发布时间保持不变。</li>
+          <li><span>03</span> 无需删除重写，每一次修订都保留在原来的文章里。</li>
+        </ul>
+      {% else %}
+        <h1>此刻，<br>想写些什么？</h1>
+        <p class="editor-lede">一篇文章、一段观察，或者刚刚想明白的一件小事。写下来，它就会出现在公共时间线上。</p>
+        <ul class="editor-notes">
+          <li><span>01</span> 发布后，所有人都可以阅读这篇文章。</li>
+          <li><span>02</span> 作者会自动记为当前登录账号，署名不可被表单篡改。</li>
+          <li><span>03</span> 发布后，你仍然可以随时回来编辑自己的文章。</li>
+        </ul>
+      {% endif %}
+      <div class="writing-quote">
+        <span aria-hidden="true">“</span>
+        <p>先写下来，<br>再慢慢写好。</p>
+      </div>
+    </aside>
+
+    <div class="editor-card">
+      <div class="editor-card-head">
+        <div>
+          <p class="card-kicker">{% if object %}REVISE DRAFT{% else %}NEW ENTRY{% endif %}</p>
+          <h2>{% if object %}编辑文章{% else %}发布新文章{% endif %}</h2>
+        </div>
+        <span class="editor-author">
+          <span class="avatar avatar-small" aria-hidden="true">{{ user.username|first|upper }}</span>
+          {{ user.get_full_name|default:user.username }}
+        </span>
+      </div>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="form-error-summary" role="alert">
+            {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+          </div>
+        {% endif %}
+
+        <div class="field-group{% if form.title.errors %} has-error{% endif %}">
+          <div class="field-label-row">
+            <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+            <span class="field-hint">2–180 个字符</span>
+          </div>
+          {{ form.title }}
+          {% if form.title.errors %}
+            <div class="field-errors" role="alert">
+              {% for error in form.title.errors %}<p>{{ error }}</p>{% endfor %}
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="field-group{% if form.text.errors %} has-error{% endif %}">
+          <div class="field-label-row">
+            <label for="{{ form.text.id_for_label }}">{{ form.text.label }}</label>
+            <span class="field-hint">至少 10 个字符 · 换行会被保留</span>
+          </div>
+          {{ form.text }}
+          {% if form.text.errors %}
+            <div class="field-errors" role="alert">
+              {% for error in form.text.errors %}<p>{{ error }}</p>{% endfor %}
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="form-actions">
+          <button class="button button-primary" type="submit">
+            {% if object %}保存修改{% else %}发布文章{% endif %} <span aria-hidden="true">↗</span>
+          </button>
+          {% if object %}
+            <a class="button button-quiet" href="{{ object.get_absolute_url }}">取消，返回文章</a>
+          {% else %}
+            <a class="button button-quiet" href="{% url 'blogs:post_list' %}">取消，返回首页</a>
+          {% endif %}
+        </div>
+        <p class="form-footnote"><span aria-hidden="true">✦</span> 发布即表示你愿意让这段文字被公开阅读。</p>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
