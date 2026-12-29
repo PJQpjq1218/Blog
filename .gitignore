@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Local environment and secrets
+.venv/
+.env
+*.sqlite3
+db.sqlite3
+db.sqlite3-journal
+
+# Tooling / OS
+.DS_Store
+Thumbs.db
+.pytest_cache/
+.playwright/
+test-results/
+*.log
+
+# Collected static files
+staticfiles/
+
