@@ -1,0 +1,5 @@
+-r requirements.txt
+
+# Optional: only needed to regenerate the browser screenshots in docs/.
+playwright==1.66.1
+greenlet==3.5.6

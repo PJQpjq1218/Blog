@@ -1,0 +1,90 @@
+{
+  "captured_at": "2026-12-29T10:14:17+08:00",
+  "base_url": "http://127.0.0.1:8765",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "device_scale_factor": 1.25,
+  "browser": "Microsoft Edge (headless) via Playwright",
+  "steps": {
+    "admin_login": {
+      "status": 200,
+      "landed_on": "/admin/"
+    },
+    "admin_post_1": {
+      "title": "慢下来，才看得见",
+      "created_via": "/admin/blogs/blogpost/add/",
+      "default_owner_preselected": true,
+      "saved": true
+    },
+    "reader_registration": {
+      "username": "林晓",
+      "new_post_url": "http://127.0.0.1:8765/posts/2/",
+      "published_by_form": true
+    },
+    "second_reader": {
+      "username": "陈墨",
+      "new_post_url": "http://127.0.0.1:8765/posts/3/",
+      "published_by_form": true
+    },
+    "admin_post_4": {
+      "title": "把问题写下来，答案就有了形状",
+      "created_via": "/admin/blogs/blogpost/add/",
+      "saved": true
+    },
+    "admin_post_5": {
+      "title": "给刚开始写作的人的三句话",
+      "created_via": "/admin/blogs/blogpost/add/",
+      "saved": true
+    },
+    "owner_edit": {
+      "username": "林晓",
+      "prefilled_title": true,
+      "prefilled_text": true,
+      "title_before": "在图书馆靠窗的位置",
+      "title_after": "在图书馆靠窗的位置（修订版）",
+      "saved": true,
+      "flash": "修改已保存。"
+    },
+    "cross_user_edit_attempt": {
+      "actor": "陈墨",
+      "target_title": "在图书馆靠窗的位置（修订版）",
+      "get_status": 404,
+      "post_status": 404,
+      "updated": false
+    },
+    "public_home": {
+      "anonymous_status": 200,
+      "post_count": 5,
+      "titles_in_display_order_oldest_first": [
+        "慢下来，才看得见",
+        "在图书馆靠窗的位置（修订版）",
+        "雨后的校园，值得慢慢走一遍",
+        "把问题写下来，答案就有了形状",
+        "给刚开始写作的人的三句话"
+      ],
+      "revised_title_publicly_visible": true,
+      "guest_header_has_login_link": true
+    },
+    "admin_changelist": {
+      "status": 200,
+      "rows": 5,
+      "revised_title_present": true
+    },
+    "anonymous_write_attempts": {
+      "new_post_status": 302,
+      "new_post_location": "/accounts/login/?next=/posts/new/",
+      "edit_status": 302,
+      "edit_location": "/accounts/login/?next=/posts/2/edit/"
+    }
+  },
+  "final_database_state": {
+    "post_id": 2,
+    "title": "在图书馆靠窗的位置（修订版）",
+    "owner_username": "林晓",
+    "owner_is_still_lin": true,
+    "body_contains_addition": true,
+    "total_posts": 5
+  }
+}
