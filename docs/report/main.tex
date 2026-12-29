@@ -1,0 +1,348 @@
+% ============================================================
+%  深圳大学实验报告 · Python程序设计 · Django Blog 小项目
+%  基于原始模板 Experiment_Report_Template_SZU_Python2026.zip 定制
+%  编译：XeLaTeX（本机使用 Tectonic 0.17.0）
+% ============================================================
+\documentclass[a4paper,12pt]{article}
+
+% ----------------------------
+% 中文与字体支持
+% ----------------------------
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont[AutoFakeBold=2.2]{SimSun}
+\setCJKsansfont[AutoFakeBold=2.2]{SimHei}
+\setCJKmonofont{SimHei}
+\setmonofont{Consolas}[Scale=0.91]
+
+% ----------------------------
+% 页面设置与常用宏包
+% ----------------------------
+\usepackage[table]{xcolor}
+\usepackage[a4paper,left=0.82in,right=0.82in,top=0.66in,bottom=0.66in,headheight=15pt,headsep=8pt]{geometry}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage[hidelinks,breaklinks=true]{hyperref}
+\urlstyle{same}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+
+\definecolor{ink}{HTML}{1D3029}
+\definecolor{terra}{HTML}{B34A29}
+\definecolor{muted}{HTML}{5E6D64}
+\definecolor{line}{HTML}{C9C1AF}
+\definecolor{paperbg}{HTML}{F5EFE2}
+\definecolor{readbg}{HTML}{E8EFE7}
+\definecolor{writebg}{HTML}{F9E5D8}
+\definecolor{headbg}{HTML}{1D3029}
+\definecolor{rowbg}{HTML}{FAF7F0}
+
+\hypersetup{
+  pdftitle={Blog：公开可读、登录可写的 Django 博客},
+  pdfauthor={彭佳琦},
+  pdfsubject={深圳大学 Python程序设计 实验报告}
+}
+
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{2.5em}
+\captionsetup{font=footnotesize,labelfont={bf},labelsep=quad,skip=3pt}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\setlist[itemize]{leftmargin=2.1em,itemsep=0pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+
+\titleformat{\section}
+  {\fontsize{13.2pt}{16pt}\selectfont\bfseries\sffamily\color{ink}}{\thesection}{0.6em}{}
+  [\vspace{1pt}{\color{ink}\titlerule[0.65pt]}]
+\titlespacing*{\section}{0pt}{7pt plus 1pt minus 1pt}{3pt plus 1pt}
+\titleformat{\subsection}
+  {\fontsize{10.7pt}{13.8pt}\selectfont\bfseries\sffamily\color{ink}}{\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{4.5pt plus 1pt minus 1pt}{1.5pt}
+
+\lstdefinestyle{blogcode}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{terra}\bfseries,
+  commentstyle=\color{muted}\itshape,
+  stringstyle=\color{ink},
+  backgroundcolor=\color{paperbg},
+  frame=single,
+  rulecolor=\color{line},
+  framesep=5pt,
+  xleftmargin=0pt,
+  xrightmargin=0pt,
+  aboveskip=4pt,
+  belowskip=4pt,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  breaklines=true,
+  extendedchars=false
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}深圳大学实验报告 · Python程序设计}
+\fancyhead[R]{\small\sffamily\color{muted}Blog：公开阅读与受保护写作}
+\fancyfoot[C]{\small\sffamily\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height \headrulewidth\hfill}}
+
+% ============================================================
+\begin{document}
+
+% ============================================================
+% 封面页（沿用课程模板版式并填写真实信息）
+% ============================================================
+\begin{titlepage}
+    \centering
+    \thispagestyle{empty}
+    \vspace*{1.8cm}
+    \Huge{\textbf{深 \ 圳 \ 大 \ 学 \ 实 \ 验 \ 报 告}}\\[1.35cm]
+
+    {\Large\textbf{课程名称}\quad\underline{\makebox[8cm][c]{Python程序设计}}}\\[0.48cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{项目名称}}
+    \underline{\makebox[8cm][c]{Blog：Django 博客系统}}}\\[0.48cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{学 \quad \quad 院}}
+    \underline{\makebox[8cm][c]{人工智能学院}}}\\[0.48cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{专 \quad \quad 业}}
+    \underline{\makebox[8cm][c]{人工智能}}}\\[0.48cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{指导教师}}
+    \underline{\makebox[8cm][c]{舒婷}}}\\[0.48cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{报 \quad 告 \quad 人}}
+    \underline{\makebox[3cm][c]{彭佳琦}}
+    \hspace{0.5cm}
+    \textbf{学号}
+    \underline{\makebox[3cm][c]{2025681109}}}\\[0.48cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{实验时间}}
+    \underline{\makebox[8cm][c]{2026 年 12 月 29 日}}}\\[0.48cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{提交时间}}
+    \underline{\makebox[8cm][c]{2026 年 12 月 29 日}}}\\[1.25cm]
+
+    \vfill
+    \Large{\textbf{教务处制}}
+\end{titlepage}
+
+\newpage
+
+% ============================================================
+% 正文（3 页；与封面、批阅页合计 5 页）
+% ============================================================
+\begingroup
+\fontsize{10pt}{14.55pt}\selectfont
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+
+\section{任务与目标}
+本项目完成课程小项目 \textbf{19-1 Blog} 与 \textbf{19-5 Protected Blog}：用 Django 构建一个“公开阅读、注册写作、作者自管”的博客。前一任务要求创建名为 \texttt{Blog} 的项目和名为 \texttt{blogs} 的应用，定义含 \texttt{title}、\texttt{text}、\texttt{date\_added} 的 \texttt{BlogPost} 模型；创建超级用户，通过 admin 发布短文；首页按时间顺序列出全部文章，并提供可实际使用的新建与编辑表单。后一任务要求每篇文章关联一个用户，所有文章公开可读，只有注册用户能发布与编辑，且编辑视图在处理表单之前必须确认当前用户正是文章作者。
+
+据此，本项目把目标拆成三项验收标准。\textbf{（1）功能完整：}访客无需登录即可在首页和详情页读到全文；注册用户可发布文章，并可在回填原值的表单中修改自己的文章。\textbf{（2）权限正确：}匿名写入被送往登录页；作者可以修改自己的文章；非作者无论通过界面还是手工构造请求，都不能修改他人文章。\textbf{（3）结果可证：}每项结论都对应公开源码、真实 Git 提交、自动化测试或浏览器截图。最终交付包括完整 Django 工程、README、依赖清单、迁移、30 项测试与真实页面证据。代码仓库：\href{https://github.com/PJQpjq1218/Blog}{\textcolor{terra}{\texttt{https://github.com/PJQpjq1218/Blog}}}，其中保留了从脚手架、模型与后台、权限与界面、测试到文档与报告的连续提交记录。
+
+\section{方法与总体设计}
+系统采用 Django 5.2 的 MVT 架构，以 SQLite 持久化，服务端渲染模板，无需前端框架或外部 CDN。表~\ref{tab:routes} 概括了公开读取与受保护写入两条主线。实现按“建模 → 后台 → 公开读取 → 认证表单 → 对象级授权 → 双层验证”的顺序推进：先让数据结构和后台可用，再把公开浏览与私有写作分开，最后把关键安全性质写成可重复执行的测试。
+
+\begin{table}[H]
+\centering
+\fontsize{8.9pt}{11.4pt}\selectfont
+\renewcommand{\arraystretch}{1.08}
+\caption{核心路由、视图与访问控制设计}\label{tab:routes}
+\begin{tabularx}{\linewidth}{@{}L{4.45cm}L{4.15cm}L{4.7cm}@{}}
+\toprule
+\rowcolor{headbg}
+\textcolor{white}{\textbf{路由（GET/POST）}} & \textcolor{white}{\textbf{视图与职责}} & \textcolor{white}{\textbf{边界或行为}}\\
+\midrule
+\texttt{/}、\texttt{/posts/<pk>/} & \texttt{PostListView}、\texttt{PostDetailView} & 匿名可用；全部文章按时间从早到晚展示，详情按主键读取\\
+\texttt{/posts/new/} & \texttt{PostCreateView} & 必须登录；表单校验通过后以当前会话用户为作者写库\\
+\texttt{/posts/<pk>/edit/} & \texttt{PostUpdateView} & 必须登录且为作者；先按作者过滤查询集，再绑定并处理表单\\
+\texttt{/accounts/register/} 等 & \texttt{RegisterView}、Django Auth Views & 注册成功自动登录；登录保留 \texttt{next}；退出仅接受 POST\\
+\texttt{/admin/blogs/blogpost/} & \texttt{BlogPostAdmin} & 仅 staff 超管可进；列表、筛选、搜索与新增文章\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  box/.style={draw=line,rounded corners=1.5pt,align=center,inner sep=4pt,line width=0.45pt},
+  arr/.style={-{Stealth[length=2mm]},draw=ink!65,line width=0.45pt}
+]
+  \node[box,fill=ink,text=white,minimum height=2.35cm,text width=1.55cm] (browser) at (0,0) {浏览器\\[1pt]访客 / 作者\\[1pt]管理员};
+  \node[box,fill=readbg,text width=3.05cm] (readview) at (3.1,0.73) {公开读取\\\texttt{ListView / DetailView}};
+  \node[box,fill=writebg,text width=3.65cm] (guard) at (3.4,-0.73) {\texttt{LoginRequiredMixin}\\\texttt{PostCreateView / PostUpdateView}};
+  \node[box,fill=paperbg,text width=3.45cm] (query) at (7.05,0.73) {\texttt{select\_related(}\\\texttt{"owner")}\\\texttt{order\_by(}\\\texttt{"date\_added","pk")}};
+  \node[box,fill=writebg,text width=3.1cm] (form) at (7.25,-0.73) {\texttt{BlogPostForm}：仅 title、text\\owner 取自会话，时间自动写入};
+  \node[box,fill=paperbg,minimum height=2.35cm,text width=1.75cm] (db) at (10.75,0) {SQLite\\[1pt]\texttt{BlogPost}\\[1pt]数据表};
+  \draw[arr] (browser.east) -- ++(0.22,0) coordinate (fork);
+  \draw[arr] (fork) |- (readview.west);
+  \draw[arr] (fork) |- (guard.west);
+  \draw[arr] (readview.east) -- (query.west);
+  \draw[arr] (guard.east) -- (form.west);
+  \draw[arr] (query.east) -- (db.west);
+  \draw[arr] (form.east) -- (db.west);
+\end{tikzpicture}
+\caption{Blog 的请求路径：公开读取不设门槛，写入先认证，编辑再按作者收窄对象集}\label{fig:flow}
+\end{figure}
+
+\section{关键实现}
+\subsection{模型、迁移与后台发布}
+\texttt{BlogPost} 定义标题（\texttt{CharField}，最长 180 字符）、正文（\texttt{TextField}）和发布日期（\texttt{DateTimeField}，启用 \texttt{auto\_now\_add=True}\allowbreak 与 \texttt{db\_index=True}）以及不可为空的作者外键 \texttt{owner}（指向 \texttt{AUTH\_USER\_MODEL}，\texttt{on\_delete=CASCADE}，反向名 \texttt{blog\_posts}）。模型元数据指定 \texttt{ordering} 为 \texttt{date\_added}、\texttt{pk} 升序，并由 \texttt{0001\_initial.py} 迁移建表。\texttt{BlogPostAdmin} 注册该模型，列表展示标题、作者与发布时间，支持按作者和日期筛选、按标题/正文/用户名搜索；新增时作者默认选中当前管理员，\texttt{date\_added} 只读。真实运行中，超级用户“佳琦”通过 admin 新增页发布了三篇短文，最终列表显示五篇文章及各自作者。
+
+\subsection{公开读取与可复用的写作表单}
+首页 \texttt{PostListView} 重写 \texttt{get\_queryset()}，以 \texttt{select\_related} 预取作者、避免 N+1 查询，并以 \texttt{order\_by} 按日期和主键升序排列，实现从早到晚的编年顺序；同时间戳用主键稳定排序，保证每次刷新顺序一致。详情视图公开返回全文。新建与编辑复用 \texttt{BlogPostForm}，仅暴露 \texttt{title} 和 \texttt{text}，服务端要求标题不少于 2 个字符、正文不少于 10 个字符，自动清理首尾空白并保留换行。界面采用暖纸色与墨绿色的编辑排版，截图均为浏览器真实渲染。
+
+\subsection{认证、归属与编辑前检查}
+注册表单继承 \texttt{UserCreationForm}，复用 Django 的密码哈希、强度校验与两次密码一致性检查；\texttt{RegisterView} 保存用户后调用 \texttt{login()} 建立会话。登录视图保留 \texttt{next} 参数，退出表单使用 POST 与 CSRF 令牌。发布时，\texttt{PostCreateView} 的 \texttt{form\_valid()} 在保存前执行 \texttt{form.instance.owner =}\allowbreak\ \texttt{self.request.user}，因此请求中伪造的 \texttt{owner} 将被忽略；发布时间由 \texttt{auto\_now\_add} 自动生成。
+
+编辑的关键在 \texttt{PostUpdateView} 的 \texttt{get\_queryset()}。Django 的 \texttt{UpdateView} 在 POST 时先取对象、再实例化并校验表单；把作者过滤放在查询集中，就能在表单处理之前把他人的文章变成 404。模板隐藏按钮只改善体验，真正拦截请求的是下列对象级查询：
+
+\begin{lstlisting}[style=blogcode]
+class PostUpdateView(LoginRequiredMixin, UpdateView):
+    model = BlogPost
+    form_class = BlogPostForm
+
+    def get_queryset(self):
+        # Scope editable rows BEFORE form binding or validation.
+        return BlogPost.objects.filter(owner=self.request.user)
+\end{lstlisting}
+
+\section{结果与分析}
+所有实验均在本机 Windows、Python 3.12.14、Django 5.2.20 与 SQLite 上完成，仓库只保留源文件与证据，不提交虚拟环境、数据库或密码。自动化测试命令 \texttt{python manage.py test blogs -v 2} 的原始输出保存为 \texttt{docs/evidence/tests.txt}：共运行 30 项，30 项通过、0 项失败，耗时约 0.157 秒。其中模型 4 项、公开读取 5 项、注册与会话 4 项、受保护写入 13 项、后台 3 项、演示命令 1 项；仅“受保护写入”就覆盖了匿名 GET/POST、合法新建、伪造作者、非法表单、作者编辑、他人 GET 与两类他人 POST。
+
+\begin{table}[H]
+\centering
+\fontsize{8.8pt}{11.2pt}\selectfont
+\renewcommand{\arraystretch}{1.06}
+\caption{真实运行观察与测试证据摘录}\label{tab:results}
+\begin{tabularx}{\linewidth}{@{}L{2.45cm}L{6.3cm}L{4.55cm}@{}}
+\toprule
+\rowcolor{headbg}
+\textcolor{white}{\textbf{验证场景}} & \textcolor{white}{\textbf{操作或输入}} & \textcolor{white}{\textbf{实际结果}}\\
+\midrule
+自动化回归 & 运行全部 Django 测试，含越权、非法表单与会话场景 & \textbf{30/30 通过}，0 失败（0.157 秒）\\
+公开阅读 & 匿名访问首页与详情页；按首页显示顺序读取标题 & HTTP 200；5 篇文章从早到晚，修订版标题公开可见\\
+后台管理 & 超级用户在 admin 新增表单提交 3 篇短文 & 3 次均保存成功；最终列表 5 行，作者正确\\
+注册与发布 & 新用户“林晓”“陈墨”经注册页创建并各自提交发布表单 & 自动登录；发布成功，分别生成 \texttt{/posts/2/}、\texttt{/posts/3/}\\
+作者编辑 & “林晓”打开回填表单，改标题并在正文末尾追加一段 & 保存后提示“修改已保存。”；详情与首页同步显示新标题\\
+越权编辑 & “陈墨”对“林晓”的文章发 GET 与合法会话加 CSRF 的完整 POST & \textbf{两者均 HTTP 404}；作者仍为“林晓”，正文未变\\
+匿名写入 & 匿名请求新建、编辑页面（含 GET/POST） & 302 重定向到 \texttt{/accounts/login/} 并带 next 参数，不写库\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+端到端证据来自真实本地服务与 Microsoft Edge（Playwright 无头驱动）的交互，状态、顺序与数据库回读记录在 \texttt{docs/evidence/browser-results.json}。最终匿名首页的显示顺序为：《慢下来，才看得见》（佳琦）→《在图书馆靠窗的位置（修订版）》（林晓）→《雨后的校园，值得慢慢走一遍》（陈墨）→《把问题写下来，答案就有了形状》（佳琦）→《给刚开始写作的人的三句话》（佳琦）。图~\ref{fig:evidence} 的四幅截图依次为：匿名首页、超级用户后台、“林晓”已填写的新建表单、本人保存修订后的详情页；标题、作者、提示语与文章数量均来自同一轮真实操作。
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.47\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../screenshots/01-home-guest.png}\\[1pt]
+{\fontsize{8.8pt}{11.2pt}\selectfont (a) 匿名首页：5 篇公开文章、编年顺序与登录入口}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../screenshots/02-admin-changelist.png}\\[1pt]
+{\fontsize{8.8pt}{11.2pt}\selectfont (b) Django admin：文章、作者、发布日期与筛选器}
+\end{minipage}
+\par\vspace{2pt}
+\begin{minipage}[t]{0.47\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../screenshots/04-writing-desk.png}\\[1pt]
+{\fontsize{8.8pt}{11.2pt}\selectfont (c) “林晓”已填写标题与正文的新建表单}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\centering
+\includegraphics[width=\linewidth]{../screenshots/08-edit-success.png}\\[1pt]
+{\fontsize{8.8pt}{11.2pt}\selectfont (d) 保存修订后的详情页，顶部显示成功提示}
+\end{minipage}
+\caption{真实页面证据：(a)(b) 公开读取与后台发布；(c)(d) 填写新建表单、作者编辑并保存成功}\label{fig:evidence}
+\end{figure}
+
+\section{贡献说明、反思与改进}
+\subsection{本人贡献与 AI 使用说明}
+本人提出并确认课程任务目标，负责功能范围、验收标准与最终结果的核对；在 AI 编程助手（DeepSeek）辅助下完成需求拆解、模型与视图设计、前端样式、测试用例、截图脚本以及本报告初稿。所有代码均在本地实际运行，文中的通过数量、HTTP 状态、文章顺序与作者归属均由测试输出、浏览器记录或数据库回读支撑，没有以推测代替验证。
+
+\subsection{分析：把授权检查放在正确的层}
+实现过程中最深的体会是：权限控制必须落在数据访问边界，而不是界面上。第一层是认证，\texttt{LoginRequiredMixin} 让匿名写入无法到达表单；第二层是对象级授权，\texttt{owner=request.user} 决定“哪些对象可被编辑”。只要过滤发生在表单处理之前，他人的文章就等价于不存在；即使 POST 数据完全合法，也不会泄露“文章存在”或产生任何更新。选择 404 而不是 403，既简化了不存在的文章与不属于自己的文章的处理，也减少了枚举他人文章的资源存在性风险。与之配套，表单白名单排除了 \texttt{owner} 和 \texttt{date\_added}，避免“过度提交”篡改归属或时间；CSRF 令牌与 POST 退出则阻止跨站伪造状态变更。这种“后端为主、界面为辅、测试兜底”的纵深思路，比在模板里隐藏一个按钮可靠得多。
+
+\subsection{局限与改进方向}
+当前实现是课程范围内的本地开发版本，仍有明确边界。第一，首页一次返回全部文章，数据量增大后应加入分页、标签检索；第二，正文按纯文本安全渲染，若以后支持 Markdown 或富文本，需要服务端白名单清洗以防 XSS；第三，未实现找回密码、评论、图片上传等扩展。第四，\texttt{check --deploy} 针对本地默认配置给出 6 项加固提示：HSTS、HTTPS 跳转、安全 Cookie、独立生产密钥与关闭 DEBUG，详见 \texttt{deploy-check.txt}；若部署公网，应改用生产 ASGI/WSGI 服务器、HTTPS 反向代理、随机密钥和安全 Cookie，并把测试与部署检查接入 CI。第五，题目“按时间顺序”可以有不同产品解释，本系统按字面实现为从早到晚；如果希望优先看到最新文章，只需把排序改为 \texttt{-date\_added}，并用现有排序测试同步更新预期。就本次作业而言，30 项测试与真实浏览器流程已形成可重复的验收闭环，说明功能正确、权限边界清晰，也留下了继续工程化的空间。
+
+\endgroup
+
+\newpage
+
+% ============================================================
+% 批阅与成绩评定页（沿用课程模板）
+% ============================================================
+\thispagestyle{empty}
+
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[thick]
+    ($(current page.north west)+(2cm,-3cm)$)
+    rectangle
+    ($(current page.south east)+(-2cm,3.5cm)$);
+\end{tikzpicture}
+
+\vspace{1cm}
+
+\noindent \textbf{指导教师批阅意见：}
+\vspace{6cm}
+\hfill
+
+\vspace{1cm}
+
+\noindent \textbf{成绩评定：}
+\vspace{2cm}
+\hfill
+
+\vspace{1cm}
+
+\noindent
+\hfill
+\textbf{指导教师签字：}\quad\quad\quad\quad\quad\\[0.5cm]
+
+\hfill
+\textbf{年}\quad\quad
+\textbf{月}\quad\quad
+\textbf{日}\quad\quad
+
+\vspace{1cm}
+
+\noindent \textbf{备注：}
+
+\begin{tikzpicture}[remember picture, overlay]
+  \node[
+    anchor=north west,
+    inner sep=0pt,
+    text width=\dimexpr\paperwidth-4cm\relax
+  ] at ($(current page.south west)+(2cm,3.1cm)$) {
+    \begin{minipage}{\dimexpr\paperwidth-4cm\relax}
+      \small
+      \noindent
+      \textbf{注：}\;1、报告内的项目或内容设置，可根据实际情况加以调整和补充。\\[0.2cm]
+      \phantom{\textbf{注：}\;}2、教师批改学生实验报告时间应在学生提交实验报告时间后 10 日内。
+    \end{minipage}
+  };
+\end{tikzpicture}
+
+\end{document}

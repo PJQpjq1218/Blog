@@ -3,6 +3,8 @@
 一个用 Django 实现的公开写作博客：**所有人可以阅读，注册用户可以写作，作者只能修改自己的文章**。  
 本项目对应课程小项目 **19-1 Blog + 19-5 Protected Blog**，同时完成了模板设计、后台内容管理、自动化测试与真实浏览器证据采集。
 
+实验报告：[PDF 版（5 页）](docs/report/Blog_Experiment_Report.pdf) · [LaTeX 源文件](docs/report/main.tex)
+
 ![Blog 首页：匿名访客看到的公开时间线](docs/screenshots/01-home-guest.png)
 
 ## 1. 任务完成情况
